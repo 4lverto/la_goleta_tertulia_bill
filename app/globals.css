@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
+/* Tablet en horizontal: dos zonas. */
+@custom-variant wide (@media (min-width: 56rem) and (orientation: landscape));
+
+/* Móviles bajos: se compactan cabecera, imágenes y botonera. */
+@custom-variant short (@media (max-height: 43.75rem));
+
+@theme {
+  --color-brand: #0f33b5;
+  --color-brand-dark: #0a2482;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-slate-100 font-sans text-slate-900 select-none;
+}
+
+/* Evita el zoom por doble toque al pulsar + o las teclas muy seguido. */
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
 }
